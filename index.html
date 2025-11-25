@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>齐祺渔锅【瀚海泰苑店】- 订台信息</title>
+  <!-- 外部资源（CDN 确保 GitHub 访问稳定） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- Tailwind 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF6B35',     // 主色调：橙色
+            secondary: '#2E7D32',   // 辅助色：深绿色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529'
+            }
+          },
+          fontFamily: { inter: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: {
+            'card': '0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02)',
+            'card-hover': '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- 自定义样式 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+      .bg-gradient-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 100%); }
+      .edit-input { @apply w-full border border-neutral-300 rounded-lg px-3 py-2 text-lg font-medium text-neutral-800; line-height: 1.5; }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; list-style: none; }
+    body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); min-height: 100vh; }
+    input[type="date"], input[type="time"] {
+      color: #6C757D;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%236C757D" stroke-width="2"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>') right 10px center no-repeat;
+      background-size: 16px;
+    }
+  </style>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-800 flex flex-col">
+  <!-- 顶部头图区域（替换为你的图片链接） -->
+  <header class="relative w-full h-[50vh] min-h-[300px] overflow-hidden">
+    <img src="https://picsum.photos/id/292/1200/800" alt="齐祺渔锅门头" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-overlay flex flex-col items-center justify-center text-center px-4">
+      <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-white text-shadow mb-2">齐祺渔锅【瀚海泰苑店】</h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 text-shadow">一个吃鱼的好地方</p>
+    </div>
+  </header>
+
+  <!-- 主要内容区域 -->
+  <main class="flex-grow container mx-auto px-4 py-8">
+    <div id="edit-mode-banner" class="hidden fixed top-0 left-0 right-0 bg-primary text-white text-center py-2 text-sm z-50">
+      <i class="fa fa-pencil mr-1"></i> 工作人员编辑模式
+    </div>
+
+    <!-- 订台信息卡片 -->
+    <section id="reservation-card" class="max-w-md mx-auto bg-white rounded-2xl shadow-card p-6 md:p-8 transition-all duration-300 hover:shadow-card-hover">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-neutral-800 mb-6 pb-3 border-b border-neutral-200">
+        <i class="fa fa-calendar-check-o text-primary mr-2"></i>订台信息
+      </h2>
+      <div id="reservation-info" class="space-y-5">
+        <div class="flex items-center">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-user text-primary text-xl"></i>
+          </div>
+          <div class="ml-4 flex-1">
+            <h3 class="text-neutral-500 text-sm">预定贵宾</h3>
+            <span id="guest-name" class="text-lg font-medium text-neutral-800">张三先生</span>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-building-o text-primary text-xl"></i>
+          </div>
+          <div class="ml-4 flex-1">
+            <h3 class="text-neutral-500 text-sm">房间号</h3>
+            <span id="room-number" class="text-lg font-medium text-neutral-800">贵宾厅 302</span>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-calendar text-primary text-xl"></i>
+          </div>
+          <div class="ml-4 flex-1">
+            <h3 class="text-neutral-500 text-sm">用餐日期</h3>
+            <span id="dining-date" class="text-lg font-medium text-neutral-800">2023年10月15日</span>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-clock-o text-primary text-xl"></i>
+          </div>
+          <div class="ml-4 flex-1">
+            <h3 class="text-neutral-500 text-sm">用餐时间</h3>
+            <span id="dining-time" class="text-lg font-medium text-neutral-800">18:30</span>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <i class="fa fa-users text-primary text-xl"></i>
+          </div>
+          <div class="ml-4 flex-1">
+            <h3 class="text-neutral-500 text-sm">用餐人数</h3>
+            <span id="party-size" class="text-lg font-medium text-neutral-800">8人</span>
+          </div>
+        </div>
+        <div class="my-4 border-t border-neutral-200"></div>
+        <div class="text-center py-4 px-2 bg-secondary/5 rounded-lg">
+          <p class="text-neutral-700 italic">"齐祺渔锅【瀚海泰苑店】一个吃鱼的地方 全体员工恭候您的光临"</p>
+        </div>
+      </div>
+      <div id="save-button-container" class="hidden mt-8 text-center">
+        <button id="save-button" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-300">
+          <i class="fa fa-save mr-2"></i>保存信息
+        </button>
+      </div>
+    </section>
+
+    <!-- 联系信息（左右布局） -->
+    <section class="max-w-2xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <a href="https://amap.com/place/A107H5D9FX" target="_blank" rel="noopener noreferrer"
+         class="group flex flex-col items-center justify-center p-6 bg-white rounded-2xl shadow-card transition-all duration-300 hover:shadow-card-hover">
+        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20">
+          <i class="fa fa-map-marker text-primary text-2xl group-hover:text-primary/80"></i>
+        </div>
+        <h3 class="text-lg font-medium text-neutral-800 mb-2">店铺位置</h3>
+        <p class="text-neutral-500 text-center text-sm">点击查看地图位置</p>
+      </a>
+      <a href="tel:0371-12345678" class="group flex flex-col items-center justify-center p-6 bg-white rounded-2xl shadow-card transition-all duration-300 hover:shadow-card-hover">
+        <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20">
+          <i class="fa fa-phone text-primary text-2xl group-hover:text-primary/80"></i>
+        </div>
+        <h3 class="text-lg font-medium text-neutral-800 mb-2">联系我们</h3>
+        <p class="text-neutral-500 text-center text-sm">点击直接拨打</p>
+      </a>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const STORAGE_KEY = 'reservation_data';
+    const DEFAULT_DATA = {
+      guestName: '张三先生',
+      roomNumber: '贵宾厅 302',
+      diningDate: '2023年10月15日',
+      diningTime: '18:30',
+      partySize: '8人'
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const isEditMode = new URLSearchParams(window.location.search).get('edit') === 'true';
+      const reservationData = loadData();
+      renderPage(reservationData, isEditMode);
+      if (isEditMode) {
+        document.getElementById('edit-mode-banner').classList.remove('hidden');
+        document.getElementById('save-button-container').classList.remove('hidden');
+        document.getElementById('save-button').addEventListener('click', saveData);
+      }
+    });
+
+    function loadData() {
+      try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+        return savedData ? JSON.parse(savedData) : DEFAULT_DATA;
+      } catch (e) {
+        const sessionData = sessionStorage.getItem(STORAGE_KEY);
+        return sessionData ? JSON.parse(sessionData) : DEFAULT_DATA;
+      }
+    }
+
+    function renderPage(data, isEdit) {
+      Object.entries(data).forEach(([key, value]) => {
+        const elementId = key === 'guestName' ? 'guest-name' :
+                         key === 'roomNumber' ? 'room-number' :
+                         key === 'diningDate' ? 'dining-date' :
+                         key === 'diningTime' ? 'dining-time' :
+                         key === 'partySize' ? 'party-size' : null;
+        if (elementId) {
+          const element = document.getElementById(elementId);
+          if (isEdit) {
+            let inputHtml = '';
+            switch(key) {
+              case 'diningDate': inputHtml = `<input type="date" id="input-${key}" class="edit-input" value="${formatDateForInput(value)}">`; break;
+              case 'diningTime': inputHtml = `<input type="time" id="input-${key}" class="edit-input" value="${value}">`; break;
+              default: inputHtml = `<input type="text" id="input-${key}" class="edit-input" value="${value}">`;
+            }
+            element.outerHTML = inputHtml;
+          } else element.textContent = value;
+        }
+      });
+    }
+
+    function saveData() {
+      const newData = {
+        guestName: document.getElementById('input-guestName').value,
+        roomNumber: document.getElementById('input-roomNumber').value,
+        diningDate: formatDateForDisplay(document.getElementById('input-diningDate').value),
+        diningTime: document.getElementById('input-diningTime').value,
+        partySize: document.getElementById('input-partySize').value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
+        alert('信息保存成功！');
+      } catch (e) {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
+        alert('信息已临时保存（关闭页面后会丢失）！');
+      }
+    }
+
+    function formatDateForInput(displayDate) {
+      const match = displayDate.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+      return match ? `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}` : displayDate;
+    }
+
+    function formatDateForDisplay(inputDate) {
+      const match = inputDate.match(/(\d{4})-(\d{2})-(\d{2})/);
+      return match ? `${match[1]}年${match[2]}月${match[3]}日` : inputDate;
+    }
+  </script>
+</body>
+</html>
